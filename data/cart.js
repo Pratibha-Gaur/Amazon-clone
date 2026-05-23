@@ -1,4 +1,4 @@
-import { deliveryOptions } from "./deliveryOptions";
+import { deliveryOptions } from "./deliveryOptions.js";
 
 export let cart = JSON.parse(localStorage.getItem('cart'));
 
@@ -52,4 +52,18 @@ export function removeFromCart(productId) {
   cart = newCart;
 
   saveToStorage();
+}
+
+export function updateDeliveryOption(productId, deliveryOptionId) {
+  let matchingItem;
+
+  cart.forEach((cartItem) => {
+    if (cartItem.productId === productId) {
+      matchingItem = cartItem;
+    }
+  });
+
+matchingItem.deliveryOptionId = deliveryOptionId;
+
+saveToStorage();
 }
