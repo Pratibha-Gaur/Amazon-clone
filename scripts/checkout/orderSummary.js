@@ -3,6 +3,7 @@ import {products, getProduct} from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {getDeliveryOption} from '../../data/deliveryOptions.js';
+import {renderPaymentSummary} from './paymentSummary.js';
 
 const today = dayjs();
 const deliverydate = today.add(7, 'days');
@@ -133,6 +134,8 @@ link.addEventListener('click', () => {
     `.js-cart-item-container-${productId}`
   );
   container.remove();
+
+  renderPaymentSummary();
 });
 });
 
@@ -143,6 +146,7 @@ element.addEventListener('click', () => {
   const deliveryOptionId = element.dataset.deliveryOptionId;
   updateDeliveryOption(productId, deliveryOptionId);
   renderOrderSummary();
+  renderPaymentSummary();
 });
 });
 }
