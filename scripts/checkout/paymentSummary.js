@@ -4,13 +4,14 @@ import {getDeliveryOption} from '../../data/deliveryOptions.js';
 import {formatCurrency} from '../utils/money.js';
 
 export function renderPaymentSummary() {
-let productPriceCents = 0;
-let shippingPriceCents = 0;
+  let productPriceCents = 0;
+  let shippingPriceCents = 0;
+  let itemCount = 0;
 
   cart.forEach((cartItem) => {
     const product = getProduct(cartItem.productId);
     productPriceCents += product.priceCents * cartItem.quantity;
-
+    itemCount += cartItem.quantity;
 
     const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
     shippingPriceCents += deliveryOption.priceCents;
@@ -21,20 +22,19 @@ let shippingPriceCents = 0;
   const totalCents = totalBeforeTaxCents + taxCents;
 
   const paymentSummaryHTML = `
-  <div class="payment-summary-title">
-        Order Summary
-      </div>
+    <div class="payment-summary-title">
+      Order Summary
+    </div>
 
-      <div class="payment-summary-row">
-        <div>Items (3):</div>
-        <div class="payment-summary-money">$${(formatCurrency(productPriceCents))}</div>
-        </div>
-      </div>
+    <div class="payment-summary-row">
+      <div>Items (${itemCount}):</div>
+      <div class="payment-summary-money">$${formatCurrency(productPriceCents)}</div>
+    </div>
 
-      <div class="payment-summary-row">
-        <div>Shipping &amp; handling:</div>
-        <div class="payment-summary-money">$${(formatCurrency(shippingPriceCents))}</div>
-      </div>
+    <div class="payment-summary-row">
+      <div>Shipping &amp; handling:</div>
+      <div class="payment-summary-money">$${formatCurrency(shippingPriceCents)}</div>
+    </div>
 
       <div class="payment-summary-row subtotal-row">
         <div>Total before tax:</div>
