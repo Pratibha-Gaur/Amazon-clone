@@ -1,5 +1,5 @@
 import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
-import {products} from '../../data/products.js';
+import {products, getProduct} from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import {getDeliveryOption} from '../../data/deliveryOptions.js';
@@ -14,7 +14,7 @@ let cartSummaryHTML = '';
 cart.forEach((cartItem) => {
 const productId = cartItem.productId;
 
-let matchingProduct;
+const matchingProduct = getProduct(productId);
 
 products.forEach((product) => {
 if (product.id === productId) {
@@ -23,9 +23,9 @@ if (product.id === productId) {
 });
 
 const deliveryOption = cartItem.deliveryOptionId
-let deliveryOptionPriceCents;
+const deliveryOptionPriceCents;
 
-deliveryOption.forEach((option) => {
+deliveryOptions.forEach((option) => {
 if (option.id === cartItem.deliveryOptionId) {
   deliveryOptionPriceCents = option.priceCents;
 }

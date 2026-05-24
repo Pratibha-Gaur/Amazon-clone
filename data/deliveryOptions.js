@@ -23,3 +23,14 @@ export function getDeliveryOption(deliveryOptionId) {
 
   return deliveryOption || deliveryOptions[0];
 }
+
+export function getDeliveryOptionPrice(deliveryOptionId) {
+  let deliveryOptionPriceCents;
+
+deliveryOptions.forEach((option) => {
+if (option.id === cartItem.deliveryOptionId) {
+  deliveryOption = option;
+}
+});
+return deliveryOption || deliveryOptions[0];
+}
